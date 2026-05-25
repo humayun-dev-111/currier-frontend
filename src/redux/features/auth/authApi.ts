@@ -23,7 +23,32 @@ export const authApi = baseApi.injectEndpoints({
         body: userData,
       }),
     }),
+    verifyOtp: builder.mutation<
+      { success: boolean; message: string },
+      { email: string; otp: string }
+    >({
+      query: (data) => ({
+        url: "/auth/verify-otp",
+        method: "POST",
+        body: data,
+      }),
+    }),
+    resendOtp: builder.mutation<
+      { success: boolean; message: string },
+      { email: string }
+    >({
+      query: (data) => ({
+        url: "/auth/resend-otp",
+        method: "POST",
+        body: data,
+      }),
+    }),
   }),
 });
 
-export const { useLoginMutation, useRegisterMutation } = authApi;
+export const {
+  useLoginMutation,
+  useRegisterMutation,
+  useVerifyOtpMutation,
+  useResendOtpMutation,
+} = authApi;

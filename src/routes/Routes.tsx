@@ -7,6 +7,7 @@ import Home from "../pages/Home";
 import AdminRoute from "./AdminRoutes";
 import Login from "@/pages/Login";
 import Signup from "@/pages/Signup";
+import VerifyOtp from "@/pages/VerifyOtp";
 import Services from "@/pages/Services";
 import MerchantLayout from "@/Layout/MerchantLayout";
 import MerchantDashboardPage from "@/pages/Merchant/MerchantDashboardPage";
@@ -41,6 +42,10 @@ const routes = createBrowserRouter([
       {
         path: "/signup",
         element: <Signup />,
+      },
+      {
+        path: "/verify-otp",
+        element: <VerifyOtp />,
       },
     ],
   },

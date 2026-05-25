@@ -4,7 +4,6 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, useNavigate } from "react-router-dom";
 import { useRegisterMutation } from "@/redux/features/auth/authApi";
-import { useEffect } from "react";
 
 import img from "../assets/Auth/signup.svg";
 import business from "../assets/Auth/business.svg";
@@ -49,28 +48,25 @@ const Signup = () => {
   } = useForm<SignupFormInputs>({ resolver: zodResolver(signupSchema) });
 
   const navigate = useNavigate();
-  const [registerUser, { isLoading, isSuccess }] = useRegisterMutation();
+  const [registerUser, { isLoading }] = useRegisterMutation();
 
   const onSubmit = async (data: SignupFormInputs) => {
     try {
+      const normalizedEmail = data.email.trim().toLowerCase();
       await registerUser({
         name: data.name,
         businessName: data.businessName,
         address_Pickup_Location: data.address_Pickup_Location,
         phone: data.phone,
-        email: data.email,
+        email: normalizedEmail,
         password: data.password,
       }).unwrap();
+      localStorage.setItem("pendingVerifyEmail", normalizedEmail);
+      navigate("/verify-otp", { state: { email: normalizedEmail } });
     } catch (error) {
       console.error("Registration failed:", error);
     }
   };
-
-  useEffect(() => {
-    if (isSuccess) {
-      navigate("/login");
-    }
-  }, [isSuccess, navigate]);
 
   const styles = {
     inputWrapper: "relative flex items-center",
